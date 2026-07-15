@@ -35,8 +35,8 @@ np.random.seed(42)
 n_qubits = 6                 # 6 Qubits -> Amplitude Encoding memetakan 2^6 = 64 dimensi input
 q_depth = 4                  # Kedalaman sirkuit v  ariasi (Ansatz)
 batch_size = 4               # Batch kecil aman untuk komputasi kuantum kuantum
-num_epochs = 50              # Dapat ditingkatkan sesuai kebutuhan komputasi
-step = 0.001                 # Learning rate
+num_epochs = 15              # Dapat ditingkatkan sesuai kebutuhan komputasi
+step = 0.0001                # Learning rate
 gamma_lr_scheduler = 0.1     # Pengurang LR otomatis
 q_delta = 0.01               # Inisiasi awal parameter kuantum
 
@@ -168,7 +168,9 @@ def train_model(model, name, train_loader, test_loader, criterion):
             
             optimizer.zero_grad()
             loss.backward()
-
+            for param in model.parameters():
+                if param.grad is not None:
+                    param.grad = torch.nan_to_num(param.grad, nan=0.0, posinf=0.0, neginf=0.0)
             torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             optimizer.step()
             
