@@ -1,0 +1,136 @@
+[*] Distribusi semua class mentah UrbanSound8K:
+  - air_conditioner     : 1000 audio
+  - car_horn            : 429 audio
+  - children_playing    : 1000 audio
+  - dog_bark            : 1000 audio
+  - drilling            : 1000 audio
+  - engine_idling       : 1000 audio
+  - gun_shot            : 374 audio
+  - jackhammer          : 1000 audio
+  - siren               : 929 audio
+  - street_music        : 1000 audio
+
+[*] Distribusi setelah balancing (5 Kelas target):
+  Total per kelas:
+  - air_conditioner: 929 audio
+  - drilling       : 929 audio
+  - engine_idling  : 929 audio
+  - jackhammer     : 929 audio
+  - siren          : 929 audio
+
+[*] Distribusi setelah train-test split:
+  Train split:
+  - air_conditioner: 743 audio
+  - drilling       : 744 audio
+  - engine_idling  : 743 audio
+  - jackhammer     : 743 audio
+  - siren          : 743 audio
+  Test split :
+  - air_conditioner: 186 audio
+  - drilling       : 185 audio
+  - engine_idling  : 186 audio
+  - jackhammer     : 186 audio
+  - siren          : 186 audio
+
+>>> Memulai Pelatihan Model: CNN
+[CNN] Epoch 01: Loss=1.0226 | Acc Train=56.97% | Acc Test=65.55% | Time=51.51s
+[CNN] Epoch 02: Loss=0.6987 | Acc Train=72.26% | Acc Test=79.01% | Time=51.52s
+[CNN] Epoch 03: Loss=0.5460 | Acc Train=79.66% | Acc Test=85.47% | Time=51.51s
+[CNN] Epoch 04: Loss=0.4730 | Acc Train=83.93% | Acc Test=83.85% | Time=52.39s
+[CNN] Epoch 05: Loss=0.4016 | Acc Train=87.73% | Acc Test=89.02% | Time=52.91s
+[CNN] Epoch 06: Loss=0.3390 | Acc Train=89.16% | Acc Test=90.42% | Time=52.67s
+[CNN] Epoch 07: Loss=0.3094 | Acc Train=90.42% | Acc Test=91.71% | Time=52.55s
+[CNN] Epoch 08: Loss=0.2849 | Acc Train=91.68% | Acc Test=92.47% | Time=53.11s
+[CNN] Epoch 09: Loss=0.2421 | Acc Train=93.30% | Acc Test=93.11% | Time=53.13s
+[CNN] Epoch 10: Loss=0.2390 | Acc Train=93.38% | Acc Test=89.34% | Time=53.24s
+[CNN] Epoch 11: Loss=0.1432 | Acc Train=96.26% | Acc Test=94.94% | Time=53.51s
+[CNN] Epoch 12: Loss=0.1200 | Acc Train=96.91% | Acc Test=95.91% | Time=53.17s
+[CNN] Epoch 13: Loss=0.1096 | Acc Train=97.01% | Acc Test=94.73% | Time=52.96s
+[CNN] Epoch 14: Loss=0.0964 | Acc Train=97.28% | Acc Test=95.26% | Time=53.07s
+[CNN] Epoch 15: Loss=0.1011 | Acc Train=97.20% | Acc Test=94.73% | Time=52.35s
+
+>>> Memulai Pelatihan Model: QNN
+[QNN] Epoch 01: Loss=1.4317 | Acc Train=41.60% | Acc Test=48.33% | Time=393.05s
+[QNN] Epoch 02: Loss=1.2997 | Acc Train=47.93% | Acc Test=49.09% | Time=394.14s
+[QNN] Epoch 03: Loss=1.2150 | Acc Train=49.68% | Acc Test=49.95% | Time=393.26s
+[QNN] Epoch 04: Loss=1.1456 | Acc Train=51.48% | Acc Test=50.27% | Time=393.88s
+[QNN] Epoch 05: Loss=1.0887 | Acc Train=52.96% | Acc Test=54.25% | Time=395.46s
+[QNN] Epoch 06: Loss=1.0365 | Acc Train=55.17% | Acc Test=57.27% | Time=394.82s
+[QNN] Epoch 07: Loss=0.9954 | Acc Train=58.02% | Acc Test=60.50% | Time=394.13s
+[QNN] Epoch 08: Loss=0.9588 | Acc Train=60.95% | Acc Test=57.27% | Time=394.29s
+[QNN] Epoch 09: Loss=0.9248 | Acc Train=62.11% | Acc Test=60.71% | Time=395.42s
+[QNN] Epoch 10: Loss=0.9020 | Acc Train=62.97% | Acc Test=63.19% | Time=397.14s
+[QNN] Epoch 11: Loss=0.8654 | Acc Train=64.07% | Acc Test=65.55% | Time=395.16s
+[QNN] Epoch 12: Loss=0.8535 | Acc Train=64.99% | Acc Test=65.34% | Time=394.48s
+[QNN] Epoch 13: Loss=0.8513 | Acc Train=64.48% | Acc Test=65.02% | Time=394.79s
+[QNN] Epoch 14: Loss=0.8457 | Acc Train=64.67% | Acc Test=63.72% | Time=392.69s
+[QNN] Epoch 15: Loss=0.8452 | Acc Train=64.02% | Acc Test=65.88% | Time=395.85s
+
+[*] Menyimpan bobot model terbaik...
+[+] Model CNN Klasik berhasil disimpan ke: results/cnn_model.pth
+[+] Model QNN Kuantum berhasil disimpan ke: results/qnn_model.pth
+
+>>> Ringkasan Akhir:
+Akurasi Terbaik CNN: 95.91%
+Akurasi Terbaik QNN: 65.88%
+Waktu Total CNN    : 790.63 detik
+Waktu Total QNN    : 5918.55 detik
+==================================================
+
+[Laporan Evaluasi] CNN:
+                 precision    recall  f1-score   support
+
+air_conditioner       0.91      0.96      0.94       186
+       drilling       0.95      0.91      0.93       185
+  engine_idling       0.98      0.92      0.95       186
+     jackhammer       0.93      0.97      0.95       186
+          siren       0.96      0.96      0.96       186
+
+       accuracy                           0.95       929
+      macro avg       0.95      0.95      0.95       929
+   weighted avg       0.95      0.95      0.95       929
+
+
+[Laporan Evaluasi] QNN:
+                 precision    recall  f1-score   support
+
+air_conditioner       0.71      0.76      0.74       186
+       drilling       0.47      0.95      0.63       185
+  engine_idling       0.77      0.64      0.70       186
+     jackhammer       0.12      0.01      0.01       186
+          siren       0.90      0.94      0.92       186
+
+       accuracy                           0.66       929
+      macro avg       0.60      0.66      0.60       929
+   weighted avg       0.60      0.66      0.60       929
+
+
+[*] Membuat visualisasi Confusion Matrix...
+
+[*] Selesai! Seluruh grafik visualisasi disimpan di direktori 'results/'.
+Total Waktu Proses: 6812.25 detik.
+
+[*] Membuat visualisasi arsitektur Sirkuit QNN...
+
+[Arsitektur Sirkuit Kuantum - Teks]:
+0: ─╭|Ψ⟩──Rot(0.61,0.28,0.30)─╭●─────────────╭X──Rot(0.10,0.37,0.67)─╭●──────────╭X ···
+1: ─├|Ψ⟩──Rot(0.17,0.02,0.42)─╰X─╭●──────────│───Rot(0.67,0.59,0.27)─│──╭●───────│─ ···
+2: ─├|Ψ⟩──Rot(0.39,0.29,0.01)────╰X─╭●───────│───Rot(0.56,0.38,0.97)─╰X─│──╭●────│─ ···
+3: ─├|Ψ⟩──Rot(0.20,0.71,0.79)───────╰X─╭●────│───Rot(0.85,0.72,0.24)────╰X─│──╭●─│─ ···
+4: ─├|Ψ⟩──Rot(0.61,0.93,0.65)──────────╰X─╭●─│───Rot(0.26,0.04,0.71)───────╰X─│──╰● ···
+5: ─╰|Ψ⟩──Rot(0.91,0.85,0.45)─────────────╰X─╰●──Rot(0.11,0.44,0.20)──────────╰X─── ···
+
+0: ··· ──Rot(0.90,0.48,0.56)──────────────────────╭●───────╭X──Rot(0.88,0.32,0.12) ···
+1: ··· ─╭X────────────────────Rot(0.70,0.14,0.60)─│──╭●────│──╭X────────────────── ···
+2: ··· ─│─────────────────────Rot(0.54,0.20,0.94)─│──│──╭●─│──│─────────────────── ···
+3: ··· ─│─────────────────────Rot(0.60,0.69,0.88)─╰X─│──│──╰●─│─────────────────── ···
+4: ··· ─│─────────────────────Rot(0.62,0.30,0.11)────╰X─│─────╰●────────────────── ···
+5: ··· ─╰●────────────────────Rot(0.46,0.22,0.42)───────╰X──────────────────────── ···
+
+0: ··· ───────────────────────────────────────────╭●────╭X──────────┤  <Z>
+1: ··· ──Rot(0.36,0.91,0.27)──────────────────────│──╭●─│──╭X───────┤  <Z>
+2: ··· ─╭X────────────────────Rot(0.65,0.00,0.35)─│──│──╰●─│──╭X────┤  <Z>
+3: ··· ─│─────────────────────Rot(0.30,0.16,0.53)─│──│─────╰●─│──╭X─┤  <Z>
+4: ··· ─│─────────────────────Rot(0.48,0.69,0.27)─╰X─│────────╰●─│──┤  <Z>
+5: ··· ─╰●────────────────────Rot(0.24,0.17,0.22)────╰X──────────╰●─┤  <Z>
+[+] Gambar sirkuit detail berhasil disimpan di: results/arsitektur_sirkuit_qnn.png

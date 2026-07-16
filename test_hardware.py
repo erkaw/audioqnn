@@ -12,7 +12,7 @@ AUDIO_CHANNELS = 2
 LEFT_CHANNEL_INDEX = 0
 
 # KALIBRASI OFFSET: Khusus STFT 48kHz, nilai ini biasanya bertengger di sekitar 90.0 - 95.0
-DB_OFFSET = 93.5  # <--- Ubah & sesuaikan nilai ini berdasarkan SLM fisik Anda
+DB_OFFSET = 95.0  # <--- Ubah & sesuaikan nilai ini berdasarkan SLM fisik Anda
 NOISE_FLOOR = 0.0001
 
 # --- 2. LCD I2C SETUP ---
@@ -91,11 +91,11 @@ def audio_callback(indata, frames, time_info, status):
 if __name__ == "__main__":
     try:
         lcd.cursor_pos = (0, 0)
-        lcd.write_string("--- STFT MONITOR ---".center(20))
+        lcd.write_string("--- AUDIO MONITOR ---".center(20))
         lcd.cursor_pos = (3, 0)
-        lcd.write_string("Status: STFT 48K".ljust(20))
+        lcd.write_string("Status: START".ljust(20))
         
-        print("[*] Menjalankan test hardware dengan metode STFT Librosa (48kHz)...")
+        print("[*] Menjalankan test hardware dengan metode Librosa (48kHz)...")
         print("[*] Silakan sesuaikan DB_OFFSET pada kode agar nilai dBA cocok dengan SLM fisik.")
         print("[*] Tekan Ctrl+C untuk berhenti.")
         

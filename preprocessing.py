@@ -13,7 +13,6 @@ from skimage.transform import resize
 TARGET_SR = 16000
 DURATION = 5.0      # Dipaksa tepat 5 detik untuk keselarasan inferensi
 TARGET_COLS = 64    # Jumlah kolom (waktu) yang diinginkan
-N_MFCC = 40         # Jumlah koefisien MFCC yang diminta
 N_MELS = 128        # Jumlah filter Mel untuk log-mel spectrogram
 TARGET_SHAPE = (64, 64) # Bentuk target untuk fitur spectrogram
 
@@ -57,29 +56,6 @@ def load_and_preprocess_audio(file_path, sr=TARGET_SR, duration=DURATION):
     except Exception as e:
         print(f"Error loading {file_path}: {e}")
         return None, sr
-
-# Extract MFCC features
-def extract_mfcc_features(y, sr=TARGET_SR, n_mfcc=N_MFCC, target_cols=TARGET_COLS):
-    if y is None or len(y) == 0:
-        return None
-
-    n_fft = min(2048, len(y))
-    hop_length = max(64, n_fft // 4)
-    mfcc = librosa.feature.mfcc(y=y, sr=sr, n_mfcc=n_mfcc, n_fft=n_fft, hop_length=hop_length)
-    
-    # Normalisasi dimensi kolom (waktu) ke target_cols (64)
-    if mfcc.shape[1] < target_cols:
-        pad_width = target_cols - mfcc.shape[1]
-        mfcc = np.pad(mfcc, ((0, 0), (0, pad_width)), mode="constant", constant_values=0.0)
-    else:
-        mfcc = mfcc[:, :target_cols]
-        
-    # Min-max normalization agar fitur stabil pada range [0, 1]
-    mfcc_min = np.min(mfcc)
-    mfcc_max = np.max(mfcc)
-    mfcc_norm = (mfcc - mfcc_min) / (mfcc_max - mfcc_min + 1e-8)
-    
-    return mfcc_norm
 
 # Extract Log-Mel Spectrogram features
 def extract_logmel_features(y, sr=TARGET_SR, n_mels=N_MELS, target_shape=TARGET_SHAPE):

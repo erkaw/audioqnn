@@ -1,0 +1,103 @@
+[*] Pemantauan dihentikan secara manual.
+erka@rpi5:~ $ /home/erka/.venv/bin/python /home/erka/inference.py
+[*] Menginisialisasi arsitektur CNN dan QNN...
+[*] Memuat bobot CNN dari: /home/erka/results/cnn_model.pth
+[*] Memuat bobot QNN dari: /home/erka/results/qnn_model.pth
+[*] Mengaktifkan pemantauan paralel mikrofon RPi...
+[13:40:09] C:dril (97%) | Q:air_ (32%) | Leq:45.5 dBA | Cat:Machi | K3:AMAN
+[*] Total Latensi Dual-Inferensi: 1.8015 detik
+[13:40:10] C:dril (100%) | Q:dril (32%) | Leq:44.0 dBA | Cat:Machi | K3:AMAN
+[*] Total Latensi Dual-Inferensi: 0.3353 detik
+[13:40:10] C:dril (100%) | Q:dril (42%) | Leq:43.4 dBA | Cat:Machi | K3:AMAN
+[*] Total Latensi Dual-Inferensi: 0.3271 detik
+[13:40:11] C:dril (100%) | Q:dril (36%) | Leq:43.2 dBA | Cat:Machi | K3:AMAN
+[*] Total Latensi Dual-Inferensi: 0.3138 detik
+[13:40:12] C:dril (100%) | Q:dril (41%) | Leq:43.0 dBA | Cat:Machi | K3:AMAN
+[*] Total Latensi Dual-Inferensi: 0.2471 detik
+[13:40:13] C:dril (100%) | Q:dril (43%) | Leq:43.3 dBA | Cat:Machi | K3:AMAN
+[*] Total Latensi Dual-Inferensi: 0.3066 detik
+[13:40:14] C:dril (100%) | Q:dril (42%) | Leq:43.2 dBA | Cat:Machi | K3:AMAN
+[*] Total Latensi Dual-Inferensi: 0.3285 detik
+[13:40:15] C:dril (100%) | Q:dril (45%) | Leq:57.3 dBA | Cat:Machi | K3:AMAN
+[*] Total Latensi Dual-Inferensi: 0.3499 detik
+[13:40:16] C:dril (100%) | Q:dril (39%) | Leq:100.0 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3239 detik
+[13:40:17] C:dril (100%) | Q:dril (46%) | Leq:102.7 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3250 detik
+[13:40:18] C:dril (100%) | Q:dril (41%) | Leq:103.8 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3212 detik
+[13:40:19] C:dril (99%) | Q:dril (44%) | Leq:105.0 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3053 detik
+[13:40:20] C:dril (100%) | Q:dril (35%) | Leq:105.4 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3084 detik
+[13:40:21] C:dril (98%) | Q:dril (42%) | Leq:106.2 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3391 detik
+[13:40:22] C:dril (100%) | Q:dril (41%) | Leq:106.3 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3216 detik
+[13:40:23] C:dril (92%) | Q:dril (37%) | Leq:106.8 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.2424 detik
+[13:40:24] C:dril (100%) | Q:dril (39%) | Leq:106.8 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3306 detik
+[13:40:25] C:sire (99%) | Q:sire (86%) | Leq:107.3 dBA | Cat:Indus | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.2411 detik
+[13:40:26] C:dril (100%) | Q:sire (32%) | Leq:107.3 dBA | Cat:Indus | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3063 detik
+[13:40:27] C:sire (70%) | Q:sire (78%) | Leq:107.6 dBA | Cat:Indus | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3214 detik
+[13:40:28] C:dril (100%) | Q:dril (34%) | Leq:107.6 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3377 detik
+[13:40:29] C:dril (82%) | Q:sire (47%) | Leq:107.8 dBA | Cat:Indus | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3250 detik
+[13:40:30] C:dril (100%) | Q:dril (39%) | Leq:107.8 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3293 detik
+[13:40:31] C:dril (96%) | Q:sire (42%) | Leq:108.0 dBA | Cat:Indus | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.2914 detik
+[13:40:32] C:dril (100%) | Q:dril (37%) | Leq:108.1 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3207 detik
+[13:40:33] C:dril (99%) | Q:dril (41%) | Leq:108.2 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3211 detik
+[13:40:34] C:dril (100%) | Q:sire (53%) | Leq:108.0 dBA | Cat:Indus | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3232 detik
+[13:40:35] C:dril (100%) | Q:dril (39%) | Leq:107.8 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3049 detik
+[13:40:36] C:dril (100%) | Q:dril (36%) | Leq:107.7 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.2434 detik
+[13:40:37] C:dril (100%) | Q:dril (47%) | Leq:107.5 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3301 detik
+[13:40:38] C:dril (100%) | Q:dril (37%) | Leq:107.4 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.2431 detik
+[13:40:39] C:dril (100%) | Q:dril (42%) | Leq:107.3 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3154 detik
+[13:40:40] C:dril (100%) | Q:dril (45%) | Leq:107.1 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.2429 detik
+[13:40:41] C:air_ (100%) | Q:eng_ (42%) | Leq:107.0 dBA | Cat:Trspt | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3204 detik
+[13:40:42] C:dril (100%) | Q:dril (33%) | Leq:106.9 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3233 detik
+[13:40:43] C:dril (100%) | Q:dril (48%) | Leq:106.7 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3222 detik
+[13:40:44] C:dril (100%) | Q:dril (43%) | Leq:106.6 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.2432 detik
+[13:40:45] C:dril (100%) | Q:dril (39%) | Leq:106.5 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.2754 detik
+[13:40:46] C:dril (100%) | Q:dril (31%) | Leq:106.4 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3217 detik
+[13:40:47] C:dril (100%) | Q:air_ (27%) | Leq:106.3 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3238 detik
+[13:40:48] C:dril (100%) | Q:dril (47%) | Leq:106.2 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3189 detik
+[13:40:49] C:dril (100%) | Q:dril (48%) | Leq:106.1 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3032 detik
+[13:40:50] C:dril (100%) | Q:dril (47%) | Leq:106.0 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3197 detik
+[13:40:51] C:dril (100%) | Q:dril (37%) | Leq:105.9 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3030 detik
+[13:40:52] C:dril (100%) | Q:dril (39%) | Leq:105.8 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3163 detik
+[13:40:53] C:dril (100%) | Q:dril (37%) | Leq:105.7 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3156 detik
+[13:40:54] C:dril (100%) | Q:dril (43%) | Leq:105.6 dBA | Cat:Machi | K3:BAHAYA
+[*] Total Latensi Dual-Inferensi: 0.3421 detik
+^C
+[*] Pemantauan dihentikan secara manual.
+erka@rpi5:~ $

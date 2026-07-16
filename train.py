@@ -321,6 +321,10 @@ def main():
     plt.ylabel("True Label")
     plt.xticks(rotation=25, ha='right')
 
+    plt.tight_layout()
+    plt.savefig("results/komparasi_confusion_matrix.png", bbox_inches='tight', dpi=300)
+    plt.close()
+
     # Simpan Visualisasi Loss dan Akurasi
     plt.figure(figsize=(12, 5))
     plt.subplot(1, 2, 1)
@@ -342,7 +346,7 @@ def main():
     plt.grid(True)
 
     plt.tight_layout()
-    plt.savefig("results/komparasi_kurva.png")
+    plt.savefig("results/komparasi_kurva.png", bbox_inches='tight', dpi=300)
     plt.close()
 
     print(f"\n[*] Selesai! Seluruh grafik visualisasi disimpan di direktori 'results/'.")
