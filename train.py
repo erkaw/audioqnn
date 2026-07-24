@@ -17,8 +17,6 @@ import pennylane as qml
 from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.model_selection import train_test_split
 from tqdm import tqdm
-
-# Import utilitas preprocessing
 from preprocessing import (
     dataset_audio,
     CLASS_NAMES,
@@ -27,11 +25,10 @@ from preprocessing import (
     print_class_distribution,
 )
 
-# Set seeds untuk konsistensi eksperimen
 torch.manual_seed(42)
 np.random.seed(42)
 
-# Hyperparameter Pelatihan
+# Hyperparameter
 n_qubits = 6                 # 6 Qubits -> Amplitude Encoding memetakan 2^6 = 64 dimensi input
 q_depth = 4                  # Kedalaman sirkuit v  ariasi (Ansatz)
 batch_size = 4               # Batch kecil aman untuk komputasi kuantum kuantum
@@ -372,10 +369,6 @@ def main():
     plt.savefig("results/arsitektur_sirkuit_qnn.png", bbox_inches='tight', dpi=300)
     plt.close() # Menutup figure agar tidak mengganggu plotting confusion matrix nanti
     print("[+] Gambar sirkuit detail berhasil disimpan di: results/arsitektur_sirkuit_qnn.png\n")
-    # =========================================================================
-
-    # 6. Latih Model QNN (Kode asli kamu setelah ini)
-    qnn_model = QNN(n_classes=n_classes, n_qubits=n_qubits, q_depth=q_depth).to(device)
 
 if __name__ == "__main__":
     main()

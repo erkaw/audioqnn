@@ -1,27 +1,20 @@
 ﻿import warnings
-import argparse
 import csv
-import importlib
 import os
 import queue
 import time
 from datetime import datetime
 from pathlib import Path
 from collections import deque
-
+import pennylane as qml
 import librosa  
 import numpy as np
 import torch
 import torch.nn as nn
 from skimage.transform import resize
-
 import sounddevice as sd
-try:
-    from RPLCD.i2c import CharLCD
-except ImportError:
-    CharLCD = None
+from RPLCD.i2c import CharLCD
 
-# Batasi utas komputasi lokal pada Raspberry Pi
 os.environ["OMP_NUM_THREADS"] = "4"
 os.environ["MKL_NUM_THREADS"] = "4"
 os.environ["OPENBLAS_NUM_THREADS"] = "4"
@@ -36,27 +29,25 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 RESULTS_DIR = SCRIPT_DIR / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
-# Definisikan PATH berkas bobot kedua model secara eksplisit
+# Path cnn, qnn, dan csv
 CNN_MODEL_PATH = RESULTS_DIR / "cnn_model.pth"
 QNN_MODEL_PATH = RESULTS_DIR / "qnn_model.pth"
 CSV_PATH = RESULTS_DIR / "inference_results.csv"
 
-# ==========================================
-# KONFIGURASI UTAMA SINKRON KODE TRAINING
-# ==========================================
+# Konfigurasi parameter
 TARGET_SR = 16000
-DURATION = 5.0          # Wajib 5.0 detik sesuai kode training
-N_MELS = 128            # 128 filter mel sesuai kode training
-TARGET_SHAPE = (64, 64) # Resolusi akhir matriks 2D
+DURATION = 5.0
+N_MELS = 128
+TARGET_SHAPE = (64, 64)
 N_QUBITS = 6
 Q_DEPTH = 4
 
 HW_SAMPLE_RATE = 48000
-BLOCK_SIZE = int(HW_SAMPLE_RATE * 1.0) # Pembacaan mic per 1 detik
+BLOCK_SIZE = int(HW_SAMPLE_RATE * 1.0) # 1 detik
 AUDIO_CHANNELS = 2
 LEFT_CHANNEL_INDEX = 0
 
-DB_OFFSET = 93.5        # Faktor kalibrasi dBA mikrofon
+DB_OFFSET = 93.5 # Offset kalibrasi
 NOISE_FLOOR = 0.0001
 
 LCD_ADDRESS = 0x27
@@ -65,9 +56,7 @@ LCD_ROWS = 4
 lcd = None
 
 CLASS_NAMES = {0: "air_con", 1: "drill", 2: "eng_idle", 3: "jackham", 4: "siren"}
-
-# Aturan K3 dievaluasi berdasarkan output dari QNN
-CLASS_RULES = {
+CLASS_RULES = { # Aturan K3
     "air_con":   {"cat": "Machi", "NAB": 85.0, "WARNING": 80.0},  # Permenaker 5/2018
     "drill":     {"cat": "Machi", "NAB": 85.0, "WARNING": 80.0},  # Permenaker 5/2018
     "eng_idle":  {"cat": "Trspt", "NAB": 70.0, "WARNING": 55.0},  # KepmenLH 48/1996
@@ -75,19 +64,13 @@ CLASS_RULES = {
     "siren":     {"cat": "Indus", "NAB": 85.0, "WARNING": 80.0},  # Permenaker 5/2018
 }
 
-# Load simulator kuantum secara dinamis untuk inferensi lokal
-import pennylane as qml
 dev = qml.device("lightning.qubit", wires=N_QUBITS)
-
 @qml.qnode(dev, interface="torch")
 def variational_quantum_circuit(features, weights, wires):
     qml.AmplitudeEmbedding(features, wires=wires, pad_with=0.0, normalize=True)
     qml.StronglyEntanglingLayers(weights, wires=range(N_QUBITS))
     return [qml.expval(qml.PauliZ(i)) for i in range(N_QUBITS)]
 
-# ==========================================
-# DEFINISI ARSITEKTUR MODEL (SINKRON TRAINING)
-# ==========================================
 class CNN(nn.Module):
     def __init__(self, n_classes):
         super(CNN, self).__init__()
@@ -156,9 +139,6 @@ class QNN(nn.Module):
         logits = self.post_linear(q_features)
         return logits
 
-# ==========================================
-# UTALITAS PREPROCESSING AUDIO & FITUR
-# ==========================================
 def process_realtime_buffer_to_5s(y_16k, sr=TARGET_SR, duration=DURATION):
     y_trimmed, _ = librosa.effects.trim(y_16k, top_db=30)
     if len(y_trimmed) == 0:
@@ -195,9 +175,6 @@ def extract_logmel_features_inference(y, sr=TARGET_SR, n_mels=N_MELS, target_sha
     )
     return resized_log_mel
 
-# ==========================================
-# ENGINE KALKULASI dBA, Leq, & REGULASI K3
-# ==========================================
 def calculate_instantaneous_dba(audio_data, sample_rate, db_offset):
     if len(audio_data) == 0: return 0.0
     stft = librosa.stft(audio_data)
@@ -231,7 +208,6 @@ def calculate_max_exposure_time(leq_dba):
         return f"{(t_hours * 3600.0):.0f} Detik"
 
 def evaluate_k3_status(qnn_pred_class, leq_dba):
-    # Evaluasi status K3 murni bersumber dari kelas prediksi QNN
     rule = CLASS_RULES.get(qnn_pred_class, {"cat": "Indus", "NAB": 85.0, "WARNING": 80.0})
     category = rule["cat"]
     
@@ -245,9 +221,6 @@ def evaluate_k3_status(qnn_pred_class, leq_dba):
     max_time = calculate_max_exposure_time(leq_dba)
     return category, status, max_time
 
-# ==========================================
-# INTERFACE LCD 2004A & PARSER LOG
-# ==========================================
 def init_lcd(enabled=True):
     global lcd
     if not enabled or CharLCD is None:
@@ -275,15 +248,12 @@ def render_lcd_state(cnn_name, cnn_conf, qnn_name, qnn_conf, db_raw, dba, leq, m
         lcd_write(3, 0, f"{'SUNYI':<8} | AMAN")
         return
 
-    # Penyeragaman panjang string nama (tetap 3 huruf awal)
+    # Malas benerin atas, susah lupa nama class
     c_name = cnn_name[:3].ljust(3)
     q_name = qnn_name[:3].ljust(3)
-    
-    # KONDISI PINTAR: Hilangkan spasi pembatas jika nilai pembulatan menyentuh 100%
     c_space = "" if cnn_conf >= 99.5 else " "
     q_space = "" if qnn_conf >= 99.5 else " "
 
-    # Pemotongan string indeks [:3] (contoh: "jackham" -> "jac") agar muat tepat 19-20 karakter
     line_0 = f"C:{c_name}{c_space}{cnn_conf:2.0f}%|Q:{q_name}{q_space}{qnn_conf:2.0f}%"
     line_1 = f"R: {db_raw:5.1f} | A: {dba:5.1f}"
     line_2 = f"L: {leq:5.1f} | {max_time}"
@@ -308,28 +278,15 @@ def init_csv_writer(csv_path):
         handle.flush()
     return handle, writer
 
-# ==========================================
-# MAIN EXECUTION ENGINE
-# ==========================================
-def parse_args():
-    parser = argparse.ArgumentParser(description="Real-time Multi-Model Inference (CNN & QNN) UrbanSound8K")
-    parser.add_argument("--csv", type=str, default=str(CSV_PATH), help="Path ke file CSV output")
-    parser.add_argument("--device", type=int, default=None, help="ID index device hardware input audio")
-    parser.add_argument("--no-lcd", action="store_true", help="Nonaktifkan driver layar I2C LCD")
-    return parser.parse_args()
-
 def main():
-    args = parse_args()
-    init_lcd(not args.no_lcd)
+    init_lcd(enabled=True)
     
     n_classes = len(CLASS_NAMES)
     
-    # Inisialisasi KEDUA model sekaligus
     print("[*] Menginisialisasi arsitektur CNN dan QNN...")
     cnn_model = CNN(n_classes=n_classes)
     qnn_model = QNN(n_classes=n_classes, n_qubits=N_QUBITS, q_depth=Q_DEPTH)
 
-    # Memuat berkas bobot untuk masing-masing model
     print(f"[*] Memuat bobot CNN dari: {CNN_MODEL_PATH}")
     print(f"[*] Memuat bobot QNN dari: {QNN_MODEL_PATH}")
     
@@ -343,7 +300,7 @@ def main():
         if lcd: lcd_write(1, 0, "LOAD MODEL ERROR")
         return
 
-    csv_handle, csv_writer = init_csv_writer(args.csv)
+    csv_handle, csv_writer = init_csv_writer(CSV_PATH)
     audio_queue = queue.Queue()
     dba_history = deque(maxlen=600)
     
@@ -357,7 +314,8 @@ def main():
         lcd_write(1, 0, "Listening...".center(LCD_COLS))
 
     try:
-        with sd.InputStream(device=args.device, channels=AUDIO_CHANNELS, 
+        # Ganti device None ke index jika perlu
+        with sd.InputStream(device=None, channels=AUDIO_CHANNELS, 
                             samplerate=HW_SAMPLE_RATE, blocksize=BLOCK_SIZE, 
                             callback=audio_callback):
             while True:
@@ -408,10 +366,10 @@ def main():
                     qnn_conf = float(qnn_probs[qnn_idx] * 100.0)
                     qnn_pred = CLASS_NAMES.get(qnn_idx, "Unknown")
                 
-                # 6. Evaluasi Ambang Batas Kebisingan Bersumber dari Prediksi Model QNN
+                # 6. Evaluasi Ambang Batas Kebisingan
                 category_class, status_k3, max_time = evaluate_k3_status(qnn_pred, leq_dba)
                 
-                # 7. Render data ke layar LCD Fisik RPi secara simultan
+                # 7. Render data ke layar LCD
                 render_lcd_state(
                     cnn_name=cnn_pred, cnn_conf=cnn_conf,
                     qnn_name=qnn_pred, qnn_conf=qnn_conf,
@@ -419,10 +377,10 @@ def main():
                     max_time=max_time, category=category_class, status_k3=status_k3
                 )
                 
-                # Print log ringkas di terminal perangkat
+                # Print log di terminal
                 print(f"[{time.strftime('%H:%M:%S')}] C:{cnn_pred[:4]} ({cnn_conf:.0f}%) | Q:{qnn_pred[:4]} ({qnn_conf:.0f}%) | Leq:{leq_dba:.1f} dBA | Cat:{category_class} | K3:{status_k3}")
                 
-                # 8. Rekam data komprehensif ke CSV lokal
+                # 8. Rekam data ke CSV
                 csv_writer.writerow([
                     datetime.now().isoformat(timespec="seconds"),
                     cnn_pred, f"{cnn_conf:.2f}", qnn_pred, f"{qnn_conf:.2f}",

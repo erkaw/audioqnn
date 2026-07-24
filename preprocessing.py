@@ -1,4 +1,3 @@
-# preprocessing.py
 import os
 import librosa
 import numpy as np
@@ -9,12 +8,12 @@ from tqdm import tqdm
 from collections import defaultdict
 from skimage.transform import resize
 
-# Konfigurasi Utama
-TARGET_SR = 16000
-DURATION = 5.0      # Dipaksa tepat 5 detik untuk keselarasan inferensi
-TARGET_COLS = 64    # Jumlah kolom (waktu) yang diinginkan
-N_MELS = 128        # Jumlah filter Mel untuk log-mel spectrogram
-TARGET_SHAPE = (64, 64) # Bentuk target untuk fitur spectrogram
+# Konfigurasi parameter
+TARGET_SR = 16000   # artefak lama
+DURATION = 5.0      # fix 5 detik biar balance
+TARGET_COLS = 64    # target kolom spectrogram
+N_MELS = 128        # jumlah filter mel untuk log-mel spectrogram
+TARGET_SHAPE = (64, 64) # target bentuk spectrogram
 
 URBAN_META = "UrbanSound8K/metadata/UrbanSound8K.csv"
 URBAN_AUDIO = "UrbanSound8K/audio"
@@ -57,12 +56,7 @@ def load_and_preprocess_audio(file_path, sr=TARGET_SR, duration=DURATION):
         print(f"Error loading {file_path}: {e}")
         return None, sr
 
-# Extract Log-Mel Spectrogram features
 def extract_logmel_features(y, sr=TARGET_SR, n_mels=N_MELS, target_shape=TARGET_SHAPE):
-    """
-    Mengekstrak Log-Mel Spectrogram, lalu me-resize dimensinya 
-    menggunakan metode rata-rata (anti-aliasing) menjadi tepat 64x64.
-    """
     if y is None or len(y) == 0:
         return None
 
@@ -92,7 +86,6 @@ def extract_logmel_features(y, sr=TARGET_SR, n_mels=N_MELS, target_shape=TARGET_
     
     return resized_log_mel
 
-# Dataset PyTorch untuk memuat audio dan labelnya, mengekstrak fitur MFCC
 class dataset_audio(Dataset):
     def __init__(self, file_paths, labels):
         self.file_paths = file_paths
